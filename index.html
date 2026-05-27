@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>远程连接启动ing</title>
+    <style>
+        body { background-color: #0d1117; color: #58a6ff; font-family: 'Courier New', Courier, monospace; padding: 20px; margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 90vh; }
+        .terminal { border: 1px solid #30363d; background: #161b22; padding: 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.6); max-width: 500px; margin: 0 auto; width: 90%; }
+        .line { margin-bottom: 12px; line-height: 1.6; font-size: 15px; word-break: break-all; }
+        .input-area { display: flex; align-items: center; margin-top: 15px; }
+        .prompt { color: #7ee787; margin-right: 5px; font-weight: bold; }
+        input { background: transparent; border: none; color: #f0f6fc; font-size: 16px; font-family: inherit; outline: none; width: 100%; border-bottom: 1px solid #30363d; padding-bottom: 3px; }
+        button { background: #238636; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-left: 10px; font-family: inherit; font-weight: bold; }
+        #error-msg { color: #f85149; margin-top: 10px; display: none; font-size: 13px; }
+        
+        /* 彩虹渐变文字样式 */
+        .rainbow-text {
+            background: linear-gradient(to right, #ff7b72, #ffa657, #f2cc60, #7ee787, #a5d6ff, #d2a8ff, #ff7b72);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: rainbow 4s linear infinite;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* 逐行显示的动画控制 */
+        .story-line {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            margin-bottom: 14px;
+        }
+        .story-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 照片与心跳特效区 */
+        #photo-container {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+            position: relative;
+        }
+        .couple-photo {
+            width: 85%;
+            max-width: 280px;
+            border-radius: 15px;
+            border: 3px solid #ff7b72;
+            animation: heartPulse 1.2s infinite alternate ease-in-out;
+            box-shadow: 0 0 20px rgba(255, 123, 114, 0.6);
+        }
+        @keyframes heartPulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 123, 114, 0.5); }
+            100% { transform: scale(1.04); box-shadow: 0 0 35px rgba(255, 123, 114, 0.9), 0 0 15px rgba(234, 67, 53, 0.4); }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgm" loop src="https://cdn.jsdelivr.net/gh/Soleildu33/527@main/bgm.mp3"></audio>
+
+<div class="terminal">
+    <div id="game-stage">
+        <div class="line">[INFO] Connecting to Wife_Heart_Server_v2026...</div>
+        <div class="line">[WARNING] 检测到异地连接尝试，当前物理距离 ≥ 1000KM。但是没关系，真爱可以跨越时空，思念自会导航！</div>
+        <div class="line" style="color: #d2a8ff;">[SYSTEM] 远程连接准备就绪，发现一段被加密的神秘代码，请输入密钥解锁查看。（宝宝希，你懂的😜）</div>
+        <div class="line" style="color: #ffa657; font-size: 13px; margin-top: 10px;">提示：只有我们彼此知道且常用的日期（4位数字😘）</div>
+        <div class="input-area">
+            <span class="prompt">Enter Key > </span>
+            <input type="password" id="secret-key" placeholder="请输入4位密钥" autofocus autocomplete="off">
+            <button onclick="checkKey()">验证</button>
+        </div>
+        <div id="error-msg">❌ [ERROR] 密钥错误，提示：那是只属于我们两人的数字。再试一次？</div>
+    </div>
+
+    <div id="story-stage" style="display: none;">
+        <div class="line" style="color: #7ee787; font-weight: bold; margin-bottom: 20px;">
+        
+        <div class="story-line rainbow-text">Wife.status = 'Happy';</div>
+        <div id="loading-line" class="story-line" style="color: #6e7681;">Loading......</div>
+        <div class="story-line">亲爱的，自从我们上次在法国团聚，一转眼居然快一年了啊。</div>
+        <div class="story-line">在机场接到你和伊万，巴黎酒店我们一起去健身房，
+</div>
+         <div class="story-line">回到熟悉的波尔多，大沙丘，大白车，</div>
+         <div class="story-line">回到熟悉的昂热和Géant Casino，</div>
+         <div class="story-line">驱车1天直奔荷兰的疯狂，临行还被汉莎航班摆了一道……</div>
+         <div class="story-line">一切都仿佛历历在目。我在这里把所有的心跳和想念，都写进了这段代码里。</div>
+        <div class="story-line">今年依然充满信心的努力着，相信我们很快就会团聚了。</div>
+         <div class="story-line">这一次我们不再分别了好吗。</div>
+        <div class="story-line">每一天认真工作、每一次努力生活、每一瞬的想你，都想离你更近一点。</div>
+         <div class="story-line">只想和你一起走过以后的时光，而不是彼此都一个人。</div>
+        <div class="story-line">找回曾经的美好，我们回忆里最美的样子。</div>
+        <div class="story-line rainbow-text">祝我爱的宝贝希，生日快乐！我爱你❤️</div>
+
+        <div id="photo-container">
+            <img class="couple-photo" src="https://cdn.jsdelivr.net/gh/Soleildu33/527@main/photo.jpg" alt="photo">
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. 设置通关密码
+    const CORRECT_PASSWORD = "3527"; 
+
+   function checkKey() {
+        const input = document.getElementById('secret-key').value;
+        const errorMsg = document.getElementById('error-msg');
+        
+        if(input === CORRECT_PASSWORD) {
+            document.getElementById('game-stage').style.display = 'none';
+            document.getElementById('story-stage').style.display = 'block';
+            
+            // 核心逻辑：验证成功后立刻触发音乐播放
+            playMusic();
+            
+            showLinesSequentially();
+        } else {
+            errorMsg.style.display = 'block';
+            document.getElementById('secret-key').value = '';
+        }
+    }
+
+    // 播放音乐的函数，做了微信特有环境的兼容
+    function playMusic() {
+        const audio = document.getElementById('bgm');
+        
+        // 标准浏览器播放
+        audio.play().catch(err => {
+            console.log("播放被浏览器拦截，尝试微信环境适配...", err);
+        });
+
+        // 微信环境专属适配：确保在微信内置浏览器里能强制叫醒音频
+        if (typeof WeixinJSBridge !== "undefined") {
+            WeixinJSBridge.invoke('getNetworkType', {}, function () {
+                audio.play();
+            });
+        }
+    }
+
+    function showLinesSequentially() {
+        const lines = document.querySelectorAll('.story-line');
+        const delayBetweenLines = 4500; // 每行之间延迟 4.5 秒
+
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                // 【核心逻辑】当循环准备显示 index 为 2 的行（即“报告老婆！”这一行）时
+                // 自动将 id 为 loading-line 的元素彻底隐藏
+                if (index === 2) {
+                    const loadingEl = document.getElementById('loading-line');
+                    if (loadingEl) {
+                        loadingEl.style.display = 'none';
+                    }
+                }
+
+                // 正常显示当前行
+                line.classList.add('show');
+                
+                // 当最后一行情话显示完毕后，延迟弹出照片
+                if (index === lines.length - 1) {
+                    setTimeout(() => {
+                        const photoContainer = document.getElementById('photo-container');
+                        photoContainer.style.display = 'block';
+                        photoContainer.style.opacity = 0;
+                        photoContainer.style.transition = 'opacity 1.5s ease';
+                        setTimeout(() => photoContainer.style.opacity = 1, 50);
+                    }, 1200);
+                }
+            }, index * delayBetweenLines);
+        });
+    }
+</script>
+</body>
+</html>
